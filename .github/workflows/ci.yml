@@ -1,58 +1,29 @@
 name: CI
+
 on:
-  pull_request:
   push:
     branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  pull_request:
+    branches: [main]
 
 jobs:
-  check:
-    name: Lint, typecheck, unit tests and build
+  build:
+    name: Build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-
-  e2e-smoke:
-    name: Playwright smoke tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      # The smoke suite stubs the backend relay, so no backend service is needed.
-      - run: npm run test:e2e:smoke
+          node-version: 20
+      - run: npm install --legacy-peer-deps
+      - name: Build
         env:
-          CI: true
-      - if: failure()
-        uses: actions/upload-artifact@v7
+          VITE_API_URL: https://atriumindregistry-client-production.up.railway.app
+          VITE_NETWORK: testnet
+        run: npm run build
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: dist
+          path: dist/
           retention-days: 7

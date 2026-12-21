@@ -1,7 +1,0 @@
-.next
-node_modules
-coverage
-package-lock.json
-*.tsbuildinfo
-playwright-report
-test-results

@@ -1,16 +1,20 @@
-FROM node:24-slim AS build
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN CASINO_STANDALONE=1 npm run build
+# ── Build stage ─────────────────────────────────────────────────────────────
+FROM node:20-alpine AS builder
+RUN npm install -g pnpm
 
-FROM node:24-slim AS runtime
 WORKDIR /app
-ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
-COPY --from=build --chown=node:node /app/.next/standalone ./
-COPY --from=build --chown=node:node /app/.next/static ./.next/static
-COPY --from=build --chown=node:node /app/public ./public
-USER node
-EXPOSE 3000
-CMD ["node", "server.js"]
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY . .
+ARG VITE_API_URL
+ARG VITE_API_KEY
+ARG VITE_NETWORK=testnet
+RUN pnpm build
+
+# ── Serve stage ──────────────────────────────────────────────────────────────
+FROM nginx:alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
