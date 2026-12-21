@@ -1,18 +1,8 @@
-node_modules
-.next
-out
-coverage
-coverage/
-*.tsbuildinfo
-next-env.d.ts
+node_modules/
+dist/
 .env
 .env.local
 .env.*.local
-certificates
+*.log
 .DS_Store
-.husky/_
-playwright-report/
-test-results/
-
-# Local Stellar casino demo database
-.casino-data/
+.vercel/

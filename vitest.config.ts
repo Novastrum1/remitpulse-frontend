@@ -1,15 +1,11 @@
-import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('.', import.meta.url)) },
-  },
+  plugins: [react()],
   test: {
-    environment: 'node',
-    include: ['lib/**/*.test.ts', 'app/**/*.test.ts'],
-    restoreMocks: true,
-    unstubGlobals: true,
-    unstubEnvs: true,
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    include: ["src/**/*.test.tsx"],
   },
-})
+});

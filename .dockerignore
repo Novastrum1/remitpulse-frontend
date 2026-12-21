@@ -1,9 +1,0 @@
-.git
-.next
-node_modules
-coverage
-.env
-.env.*
-playwright-report
-test-results
-*.tsbuildinfo

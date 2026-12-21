@@ -1,46 +1,42 @@
 {
-  "name": "remitpulse-frontend",
-  "version": "0.1.0",
+  "name": "@remitpulse/web",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "RemitPulse frontend: Stellar Testnet casino and sportsbook demo",
-  "engines": {
-    "node": ">=24"
-  },
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
-    "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "test:e2e": "playwright test",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:e2e:smoke": "playwright test --grep @smoke"
+    "dev": "vite",
+    "build": "vite build",
+    "bundle:stats": "tsc && vite build && open stats.html",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@simplewebauthn/browser": "^14.0.0",
+    "@sentry/react": "^10.62.0",
     "@stellar/freighter-api": "^6.0.1",
-    "lucide-react": "^1.86.0",
-    "motion": "^14.14.0",
-    "next": "^16.4.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "@stellar/stellar-sdk": "^15.0.1",
+    "@x402/fetch": "^2.9.0",
+    "@x402/stellar": "^2.9.0",
+    "i18next": "^26.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^17.0.8"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.2",
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.1",
-    "@types/react-dom": "^19.3.0",
-    "eslint": "^10.16.0",
-    "eslint-config-next": "^16.4.6",
-    "postcss": "^8.5.34",
-    "prettier": "^3.9.10",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.49",
+    "rollup-plugin-visualizer": "^7.0.1",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.5",
+    "vite-plugin-pwa": "^0.21.2",
+    "vitest": "^4.1.7",
+    "@types/node": "^20.0.0"
   }
 }
